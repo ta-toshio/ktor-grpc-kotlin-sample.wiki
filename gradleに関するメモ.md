@@ -18,7 +18,12 @@ plugins {
 group = "com.example"
 version = "0.0.1"
 
-// applicationブロックなかったら./gra
+// applicationブロックなかったら./gradlew runは実行できなかった
+
+// build.gradle.kts ファイルに application プラグインの記述がない場合、application ブロックは機能しません。application プラグインを適用する必要があります。
+// application ブロックが機能している理由は、io.ktor.plugin が application プラグインの機能を内部的に提供しているためです。
+// io.ktor.plugin は application プラグインに依存しており、そのため application ブロックが機能しています。
+// io.ktor.plugin の内部で application プラグイン���適用されているため、build.gradle.kts ファイルに明示的にapplication プラグインを追加しなくても、application ブロックが機能します。
 application {
     mainClass.set("io.ktor.server.netty.EngineMain")
 
