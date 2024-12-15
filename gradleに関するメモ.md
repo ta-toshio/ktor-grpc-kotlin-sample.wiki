@@ -18,6 +18,7 @@ plugins {
 group = "com.example"
 version = "0.0.1"
 
+// applicationブロックなかったら./gra
 application {
     mainClass.set("io.ktor.server.netty.EngineMain")
 
@@ -63,6 +64,7 @@ protobuf {
             artifact = "io.grpc:protoc-gen-grpc-kotlin:$grpc_kotlin:jdk8@jar" // https://mvnrepository.com/artifact/io.grpc/protoc-gen-grpc-kotlin
         }
     }
+    // これがあると ./gradlew generateProtoが実行できるよう
     generateProtoTasks {
         ofSourceSet("main").forEach {task ->
             task.plugins {
